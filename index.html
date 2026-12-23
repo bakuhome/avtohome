@@ -6,6 +6,7 @@
 <title>Avtohome – Bakıda avtomobil alqı-satqısı</title>
 <meta name="description" content="Avtohome – Bakıda maşın al, maşınını sat. Yoxlanılmış elanlar, sahibindən avtomobillər, pulsuz məsləhət.">
 <meta name="theme-color" content="#101a2b">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon192.png"><link rel="icon" href="icon192.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f2f4f7;color:#1b2333}
@@ -51,7 +52,7 @@ a{color:inherit;text-decoration:none}
 .fv{position:absolute;right:8px;top:8px;background:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:16px;border:0;cursor:pointer}
 .empty{background:#fff;border:2px dashed #d6dce6;border-radius:14px;padding:40px 20px;text-align:center}
 .empty div{font-size:46px}.empty h3{margin:10px 0 6px;font-size:20px}.empty p{color:#667;max-width:520px;margin:0 auto 16px}
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .why div{background:#fff;border-radius:12px;padding:18px}
 .why b{display:block;font-size:26px}.why h4{margin:6px 0 4px}.why p{color:#667;font-size:14px}
 .sell{background:#101a2b;color:#fff;border-radius:16px;padding:24px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
@@ -78,9 +79,10 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 <body><style>.hstrip{background:#060d16;height:32px;display:flex;align-items:center;justify-content:center;gap:4px;font:600 13px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;position:relative;z-index:70}.hstrip a{color:#c9d4e2;text-decoration:none;padding:6px 10px;border-radius:14px;white-space:nowrap}.hstrip a:hover{color:#fff;background:#1b2b40}.hstrip a.on{color:#0d1b2a;background:#f2b705}@media(max-width:420px){.hstrip{gap:0;font-size:12px}.hstrip a{padding:6px 7px}}</style><div class="hstrip"><a class="" href="https://bakuhome.github.io/" target=_blank>🏡 Baku Home</a><a class="" href="https://kamerahome.az/" target=_blank>📹 Kamera Home</a><a class="on" href="https://bakuhome.github.io/avtohome/">🚗 Avtohome</a></div>
 <div class="top"><div class="wrap hd">
  <a class="logo" href="#"><i>🚗</i><span>Avtohome<small data-i="tag">AVTOMOBİL ALQI-SATQISI</small></span></a>
- <nav class="nav"><a href="#cars" data-i="n1">Elanlar</a><a href="#sell" data-i="n2">Maşınını sat</a><a href="#why" data-i="n3">Niyə biz</a><a href="#contact" data-i="n4">Əlaqə</a></nav>
+ <nav class="nav"><a href="#cars" data-i="n1">Elanlar</a><a href="#rent" data-i="nR">İcarə</a><a href="#sell" data-i="n2">Maşınını sat</a><a href="#why" data-i="n3">Niyə biz</a><a href="#contact" data-i="n4">Əlaqə</a></nav>
  <span class="sp"></span>
  <span class="lng"><b data-l="az">AZ</b><b data-l="ru">RU</b><b data-l="en">EN</b></span>
+ <button class="add" id="appb" style="display:none;border:0;cursor:pointer;background:#1d2a42" onclick="inst()" data-i="app">📲 Tətbiq</button>
  <a class="add" href="#sell" data-i="add">+ Elan yerləşdir</a>
 </div></div>
 
@@ -121,13 +123,28 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
  </div>
 </div>
 
+<div class="wrap sec" id="rent"><div class="sell" style="background:linear-gradient(135deg,#1d2a42,#101a2b)">
+ <div><h2 data-i="rH">🔑 Maşın icarəsi – Bakı və bütün Azərbaycan</h2>
+ <p data-i="rP">Bakıda yaşayırsınız və ya Azərbaycana qonaq gəlirsiniz? Maşını əvvəlcədən sifariş edin – hava limanında və ya istədiyiniz ünvanda qarşılayaq. Sürücülü və sürücüsüz.</p>
+ <p style="color:#ff9a5c;font-weight:700" data-i="rP2">✈️ Turistlər üçün: gəlməmişdən əvvəl rezerv edin</p>
+ <p data-i="rP3">Maşınınızı icarəyə vermək istəyirsiniz? Bizə yazın – müştəri tapaq.</p></div>
+ <form onsubmit="sendRent(event)">
+  <input id="rFrom" type="date" required>
+  <input id="rTo" type="date" required>
+  <select id="rClass"><option value="Ekonom" data-i="cE">Ekonom</option><option value="Komfort" data-i="cK">Komfort</option><option value="Biznes" data-i="cB">Biznes</option><option value="SUV / Cip" data-i="cS">SUV / Cip</option><option value="Miniven" data-i="cM">Miniven</option></select>
+  <select id="rDrv"><option value="Sürücüsüz" data-i="d0">Sürücüsüz</option><option value="Sürücü ilə" data-i="d1">Sürücü ilə</option></select>
+  <input id="rCity" placeholder="Harada götürəcəksiniz? (məs. Hava limanı)" data-ph="rCity">
+  <input id="rName" placeholder="Adınız" data-ph="sName">
+  <button class="btn full" data-i="rB">İcarə sorğusu göndər (WhatsApp)</button>
+ </form>
+</div></div>
 <div class="wrap sec" id="why">
  <div class="sh"><h2 data-i="whyH">Niyə Avtohome?</h2></div>
  <div class="why">
   <div><b>🔍</b><h4 data-i="w1">Yoxlanılmış elanlar</h4><p data-i="w1p">Hər maşının sahibi ilə danışırıq, sənədini və vəziyyətini soruşuruq.</p></div>
   <div><b>⚡</b><h4 data-i="w2">Sürətli satış</h4><p data-i="w2p">Maşınınızı saytda, Facebook və Instagram-da reklam edirik.</p></div>
   <div><b>🤝</b><h4 data-i="w3">Təhlükəsiz alqı-satqı</h4><p data-i="w3p">Baxışda və sənədləşmədə yanınızdayıq.</p></div>
-  <div><b>📞</b><h4 data-i="w4">Hər gün əlaqə</h4><p data-i="w4p">09:00–21:00 zəng və WhatsApp.</p></div>
+  <div><b>📣</b><h4 data-i="w5">Hər yerdə reklam</h4><p data-i="w5p">Elanınızı 3 saytımızda və bütün sosial şəbəkələrdə paylaşırıq – bir saytda yox.</p></div><div><b>🎯</b><h4 data-i="w6">Hazır alıcılar</h4><p data-i="w6p">Bizi internetdə məhz maşın axtaranlar tapır – təsadüfi baxanlar yox.</p></div><div><b>📞</b><h4 data-i="w4">Hər gün əlaqə</h4><p data-i="w4p">09:00–21:00 zəng və WhatsApp.</p></div>
  </div>
 </div>
 
@@ -160,7 +177,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 const CARS=[];
 const MAKES=["Toyota","Mercedes","BMW","Hyundai","Kia","Lexus","Chevrolet","Ford","Nissan","Honda","Volkswagen","Lada (VAZ)","Opel","Mitsubishi","Land Rover","Audi"];
 const WA="994773040503";
-const I={hf0:["Home ailəsi – 3 xidmət bir yerdə", "Семья Home – 3 сервиса в одном месте", "The Home family – 3 services in one place"],hf1:["Ev, kamera və maşın – hamısı bir komandadan.", "Дома, камеры и машины – всё от одной команды.", "Homes, cameras and cars – all from one team."],hf2:["Ev alqı-satqısı", "Купля-продажа домов", "Homes for sale"],hf3:["Kamera, siqnalizasiya, ağıllı ev", "Камеры, сигнализация, умный дом", "Cameras, alarms, smart home"],hf4:["Maşın alqı-satqısı", "Купля-продажа авто", "Cars buy & sell"],hf5:["✓ Siz buradasınız", "✓ Вы здесь", "✓ You are here"],hf6:["Sayta keç →", "Перейти на сайт →", "Visit site →"],
+const I={app:["📲 Tətbiq","📲 Приложение","📲 App"],nR:["İcarə", "Аренда", "Rent"],rH:["🔑 Maşın icarəsi – Bakı və bütün Azərbaycan", "🔑 Аренда авто – Баку и весь Азербайджан", "🔑 Car rental – Baku and all Azerbaijan"],rP:["Bakıda yaşayırsınız və ya Azərbaycana qonaq gəlirsiniz? Maşını əvvəlcədən sifariş edin – hava limanında və ya istədiyiniz ünvanda qarşılayaq. Sürücülü və sürücüsüz.", "Живёте в Баку или едете в Азербайджан? Забронируйте машину заранее – встретим в аэропорту или по вашему адресу. С водителем и без.", "Living in Baku or visiting Azerbaijan? Book a car in advance – we'll meet you at the airport or any address. With or without a driver."],rP2:["✈️ Turistlər üçün: gəlməmişdən əvvəl rezerv edin", "✈️ Туристам: бронируйте до приезда", "✈️ Tourists: book before you arrive"],rP3:["Maşınınızı icarəyə vermək istəyirsiniz? Bizə yazın – müştəri tapaq.", "Хотите сдавать свою машину? Напишите нам – найдём клиентов.", "Want to rent out your car? Message us – we'll find customers."],cE:["Ekonom", "Эконом", "Economy"],cK:["Komfort", "Комфорт", "Comfort"],cB:["Biznes", "Бизнес", "Business"],cS:["SUV / Cip", "SUV / Внедорожник", "SUV"],cM:["Miniven", "Минивэн", "Minivan"],d0:["Sürücüsüz", "Без водителя", "Self-drive"],d1:["Sürücü ilə", "С водителем", "With driver"],rB:["İcarə sorğusu göndər (WhatsApp)", "Отправить запрос на аренду (WhatsApp)", "Send rental request (WhatsApp)"],w5:["Hər yerdə reklam", "Реклама везде", "Advertised everywhere"],w5p:["Elanınızı 3 saytımızda və bütün sosial şəbəkələrdə paylaşırıq – bir saytda yox.", "Размещаем ваше объявление на 3 наших сайтах и во всех соцсетях, а не на одном сайте.", "We post your listing on our 3 sites and all social networks – not just one site."],w6:["Hazır alıcılar", "Готовые покупатели", "Ready buyers"],w6p:["Bizi internetdə məhz maşın axtaranlar tapır – təsadüfi baxanlar yox.", "Нас находят те, кто ищет машину в интернете, а не случайные зрители.", "We're found by people actively searching for a car online – not casual browsers."],hf0:["Home ailəsi – 3 xidmət bir yerdə", "Семья Home – 3 сервиса в одном месте", "The Home family – 3 services in one place"],hf1:["Ev, kamera və maşın – hamısı bir komandadan.", "Дома, камеры и машины – всё от одной команды.", "Homes, cameras and cars – all from one team."],hf2:["Ev alqı-satqısı", "Купля-продажа домов", "Homes for sale"],hf3:["Kamera, siqnalizasiya, ağıllı ev", "Камеры, сигнализация, умный дом", "Cameras, alarms, smart home"],hf4:["Maşın alqı-satqısı", "Купля-продажа авто", "Cars buy & sell"],hf5:["✓ Siz buradasınız", "✓ Вы здесь", "✓ You are here"],hf6:["Sayta keç →", "Перейти на сайт →", "Visit site →"],
  tag:["AVTOMOBİL ALQI-SATQISI","КУПЛЯ-ПРОДАЖА АВТО","CARS BUY & SELL"],
  n1:["Elanlar","Объявления","Listings"],n2:["Maşınını sat","Продать авто","Sell your car"],n3:["Niyə biz","Почему мы","Why us"],n4:["Əlaqə","Контакты","Contact"],
  add:["+ Elan yerləşdir","+ Подать объявление","+ Post a car"],
@@ -188,7 +205,7 @@ const I={hf0:["Home ailəsi – 3 xidmət bir yerdə", "Семья Home – 3 с
  kmL:["Yürüş","Пробег","Mileage"],bodyL:["Ban növü","Кузов","Body"],colorL:["Rəng","Цвет","Colour"],cityL:["Şəhər","Город","City"],
  call:["Zəng et: 077 304 05 03","Позвонить: 077 304 05 03","Call: 077 304 05 03"],yes:["Bəli","Да","Yes"],no:["Xeyr","Нет","No"]
 };
-const PH={pmin:["Qiymət, min ₼","Цена, мин ₼","Price, min ₼"],pmax:["Qiymət, maks ₼","Цена, макс ₼","Price, max ₼"],ymin:["İl, min","Год, от","Year, from"],ymax:["İl, maks","Год, до","Year, to"],
+const PH={rCity:["Harada götürəcəksiniz? (məs. Hava limanı)","Где заберёте? (напр. аэропорт)","Pick-up place (e.g. airport)"],pmin:["Qiymət, min ₼","Цена, мин ₼","Price, min ₼"],pmax:["Qiymət, maks ₼","Цена, макс ₼","Price, max ₼"],ymin:["İl, min","Год, от","Year, from"],ymax:["İl, maks","Год, до","Year, to"],
  sMake:["Marka (məs. Toyota)","Марка (напр. Toyota)","Make (e.g. Toyota)"],sModel:["Model (məs. Prius)","Модель (напр. Prius)","Model (e.g. Prius)"],sYear:["Buraxılış ili","Год выпуска","Year"],sKm:["Yürüş, km","Пробег, км","Mileage, km"],sPrice:["Qiymət, ₼","Цена, ₼","Price, ₼"],sName:["Adınız","Ваше имя","Your name"]};
 let L='az';try{L=localStorage.getItem('ah_lang')||'az'}catch(e){}
 const X=()=>({az:0,ru:1,en:2})[L];
@@ -224,8 +241,11 @@ function op(id){const c=CARS.find(x=>x.id==id);G=c.imgs;gi=0;
 function gs(d){gi=(gi+d+G.length)%G.length;document.getElementById('gimg').src=G[gi]}
 function cl(){document.getElementById('m').classList.remove('on');history.replaceState(null,'',location.pathname)}
 document.getElementById('m').onclick=e=>{if(e.target.id=='m')cl()};
+function sendRent(e){e.preventDefault();const m=`Salam! Avtohome – maşın icarəsi:\n${v("rFrom")} – ${v("rTo")}\nSinif: ${v("rClass")}, ${v("rDrv")}\nYer: ${v("rCity")}\nAd: ${v("rName")}`;window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(m),"_blank")}
 function sendSell(e){e.preventDefault();const m=`Salam! Avtohome – maşınımı satmaq istəyirəm:\n${v('sMake')} ${v('sModel')}, ${v('sYear')}\nYürüş: ${v('sKm')} km\nQiymət: ${v('sPrice')} AZN\nAd: ${v('sName')}\nŞəkilləri göndərirəm.`;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')}
 setLang(L);
+let DP;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DP=e;document.getElementById("appb").style.display="inline-block"});function inst(){if(DP){DP.prompt();DP=null}}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 const h=location.hash.match(/car-(\d+)/);if(h&&CARS.find(c=>c.id==+h[1]))op(+h[1]);
 </script>
 </body>
