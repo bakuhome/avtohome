@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avtohome – Bakıda avtomobil alqı-satqısı</title>
+<meta name="description" content="Avtohome – Bakıda maşın al, maşınını sat. Yoxlanılmış elanlar, sahibindən avtomobillər, pulsuz məsləhət. Zəng / WhatsApp: 077 304 05 03">
+<meta name="theme-color" content="#101a2b">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f2f4f7;color:#1b2333}
+a{color:inherit;text-decoration:none}
+.top{background:#101a2b;color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 14px}
+.hd{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:22px;letter-spacing:-.5px}
+.logo i{width:38px;height:38px;border-radius:10px;background:#ff6a13;display:grid;place-items:center;font-style:normal;font-size:20px}
+.logo small{display:block;font-size:10px;font-weight:700;color:#ff9a5c;letter-spacing:1.5px}
+.nav{display:flex;gap:4px;margin-left:16px}
+.nav a{padding:8px 12px;border-radius:8px;font-size:14px;color:#cdd6e4}.nav a:hover{background:#1d2a42;color:#fff}
+.sp{flex:1}
+.lng{display:inline-flex;background:#1d2a42;border-radius:18px;padding:3px}
+.lng b{cursor:pointer;font-size:12px;padding:5px 9px;border-radius:14px;color:#cdd6e4}.lng b.on{background:#ff6a13;color:#fff}
+.add{background:#ff6a13;color:#fff;font-weight:800;padding:10px 16px;border-radius:10px;font-size:14px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#101a2b,#22324f);color:#fff;padding:26px 0 70px}
+.hero h1{font-size:30px;line-height:1.2}.hero h1 span{color:#ff8a3d}
+.hero p{color:#b9c5d8;margin-top:8px;max-width:640px}
+.srch{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(16,26,43,.18);padding:16px;margin-top:-52px;position:relative;z-index:2}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.srch select,.srch input{width:100%;height:44px;border:1.5px solid #dfe4ec;border-radius:9px;padding:0 10px;font-size:14px;background:#fff;color:#1b2333}
+.srch .row2{display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:#445}
+.btn{height:44px;border:0;border-radius:9px;background:#ff6a13;color:#fff;font-weight:800;font-size:15px;padding:0 22px;cursor:pointer}
+.btn.g{background:#eef1f6;color:#334}
+.sec{margin:28px auto}
+.sh{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px;gap:10px}
+.sh h2{font-size:22px}.sh .cnt{color:#667;font-size:14px}
+.brands{display:flex;gap:8px;flex-wrap:wrap}
+.brands b{background:#fff;border:1.5px solid #e3e8ef;border-radius:20px;padding:7px 14px;font-size:13.5px;cursor:pointer;font-weight:600}
+.brands b.on,.brands b:hover{border-color:#ff6a13;color:#ff6a13}
+.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.car{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer;transition:.2s;position:relative}
+.car:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.car .ph{aspect-ratio:4/3;background:#dde3ec center/cover}
+.car .bd{padding:10px 12px 12px}
+.car .pr{font-size:19px;font-weight:900}
+.car .nm{font-weight:700;margin-top:3px}
+.car .sp2{color:#667;font-size:13px;margin-top:3px}
+.car .lc{color:#889;font-size:12px;margin-top:6px}
+.vip{position:absolute;left:8px;top:8px;background:#ff6a13;color:#fff;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}
+.fv{position:absolute;right:8px;top:8px;background:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:16px;border:0;cursor:pointer}
+.empty{background:#fff;border:2px dashed #d6dce6;border-radius:14px;padding:40px 20px;text-align:center}
+.empty div{font-size:46px}.empty h3{margin:10px 0 6px;font-size:20px}.empty p{color:#667;max-width:520px;margin:0 auto 16px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.why div{background:#fff;border-radius:12px;padding:18px}
+.why b{display:block;font-size:26px}.why h4{margin:6px 0 4px}.why p{color:#667;font-size:14px}
+.sell{background:#101a2b;color:#fff;border-radius:16px;padding:24px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.sell h2{font-size:24px}.sell p{color:#b9c5d8;margin:8px 0}
+.sell form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sell input,.sell select{height:42px;border-radius:8px;border:0;padding:0 10px;font-size:14px}
+.sell .full{grid-column:1/3}
+footer{background:#0b1220;color:#9aa7bb;padding:24px 0;margin-top:30px;font-size:14px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+#m{position:fixed;inset:0;background:rgba(8,14,25,.8);display:none;z-index:50;overflow:auto;padding:20px 10px}#m.on{display:block}
+.mb{background:#fff;max-width:900px;margin:0 auto;border-radius:14px;overflow:hidden;position:relative}
+.x{position:absolute;right:10px;top:10px;z-index:3;background:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}
+.gal{background:#111;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;position:relative}.gal img{max-width:100%;max-height:100%}
+.ga{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:0;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer}.ga.l{left:10px}.ga.r{right:10px}
+.mi{padding:18px}.mi .pr{font-size:28px;font-weight:900}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0;border:1px solid #eef1f5;border-radius:10px;overflow:hidden}
+.tb div{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #eef1f5;font-size:14px}.tb span{color:#778}
+.wa{display:block;text-align:center;background:#25d366;color:#fff;font-weight:800;padding:13px;border-radius:10px;margin-top:8px}
+.cl{display:block;text-align:center;background:#101a2b;color:#fff;font-weight:800;padding:13px;border-radius:10px;margin-top:8px}
+@media(max-width:1000px){.cars{grid-template-columns:repeat(3,1fr)}.grid6{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:repeat(2,1fr)}.nav{display:none}}
+@media(max-width:640px){.cars{grid-template-columns:repeat(2,1fr);gap:9px}.grid6{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:24px}.sell{grid-template-columns:1fr}.add{padding:9px 10px;font-size:13px}.logo{font-size:19px}.logo small{display:none}.car .pr{font-size:16px}.why{grid-template-columns:1fr}.tb{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap hd">
+ <a class="logo" href="#"><i>🚗</i><span>Avtohome<small data-i="tag">AVTOMOBİL ALQI-SATQISI</small></span></a>
+ <nav class="nav"><a href="#cars" data-i="n1">Elanlar</a><a href="#sell" data-i="n2">Maşınını sat</a><a href="#why" data-i="n3">Niyə biz</a><a href="#contact" data-i="n4">Əlaqə</a></nav>
+ <span class="sp"></span>
+ <span class="lng"><b data-l="az">AZ</b><b data-l="ru">RU</b><b data-l="en">EN</b></span>
+ <a class="add" href="#sell" data-i="add">+ Elan yerləşdir</a>
+</div></div>
+
+<div class="hero"><div class="wrap">
+ <h1 data-i="h1">Bakıda maşın al – <span>maşınını sat</span></h1>
+ <p data-i="h1p">Yoxlanılmış avtomobillər, sahibindən elanlar və satışda tam köməklik. Maşınınızı biz sataq – siz rahat olun.</p>
+</div></div>
+
+<div class="wrap"><div class="srch">
+ <div class="grid6">
+  <select id="fMake"><option value="" data-i="allMake">Bütün markalar</option></select>
+  <select id="fModel"><option value="" data-i="allModel">Bütün modellər</option></select>
+  <input id="fPmin" type="number" placeholder="Qiymət, min ₼" data-ph="pmin">
+  <input id="fPmax" type="number" placeholder="Qiymət, maks ₼" data-ph="pmax">
+  <input id="fYmin" type="number" placeholder="İl, min" data-ph="ymin">
+  <input id="fYmax" type="number" placeholder="İl, maks" data-ph="ymax">
+ </div>
+ <div class="row2">
+  <select id="fFuel" style="max-width:170px"><option value="" data-i="fuel">Yanacaq</option><option value="benzin" data-i="benzin">Benzin</option><option value="dizel" data-i="dizel">Dizel</option><option value="qaz" data-i="qaz">Qaz</option><option value="hibrid" data-i="hibrid">Hibrid</option><option value="elektro" data-i="elektro">Elektro</option></select>
+  <select id="fGear" style="max-width:170px"><option value="" data-i="gear">Sürətlər qutusu</option><option value="avtomat" data-i="avtomat">Avtomat</option><option value="mexaniki" data-i="mexaniki">Mexaniki</option></select>
+  <label class="chk"><input type="checkbox" id="fCredit"> <span data-i="credit">Kredit</span></label>
+  <label class="chk"><input type="checkbox" id="fBarter"> <span data-i="barter">Barter</span></label>
+  <span class="sp"></span>
+  <button class="btn g" onclick="resetF()" data-i="reset">Sıfırla</button>
+  <button class="btn" onclick="render()" data-i="find">Elanları göstər</button>
+ </div>
+</div></div>
+
+<div class="wrap sec" id="cars">
+ <div class="sh"><h2 data-i="latest">Son elanlar</h2><span class="cnt" id="cnt"></span></div>
+ <div class="brands" id="brands" style="margin-bottom:14px"></div>
+ <div class="cars" id="list"></div>
+ <div class="empty" id="empty" style="display:none">
+  <div>🚘</div>
+  <h3 data-i="emptyH">Elanlar tezliklə burada olacaq</h3>
+  <p data-i="emptyP">Avtohome yenicə açılıb. Maşınınızı satırsınız? Şəkilləri WhatsApp-a göndərin – pulsuz yoxlayıb saytda və səhifələrimizdə yerləşdirək.</p>
+  <a class="btn" style="display:inline-flex;align-items:center" target="_blank" href="https://wa.me/994773040503?text=Salam%2C%20Avtohome%20saytında%20maşınımı%20satmaq%20istəyirəm" data-i="emptyB">WhatsApp-a yaz</a>
+ </div>
+</div>
+
+<div class="wrap sec" id="why">
+ <div class="sh"><h2 data-i="whyH">Niyə Avtohome?</h2></div>
+ <div class="why">
+  <div><b>🔍</b><h4 data-i="w1">Yoxlanılmış elanlar</h4><p data-i="w1p">Hər maşının sahibi ilə danışırıq, sənədini və vəziyyətini soruşuruq.</p></div>
+  <div><b>⚡</b><h4 data-i="w2">Sürətli satış</h4><p data-i="w2p">Maşınınızı saytda, Facebook və Instagram-da reklam edirik.</p></div>
+  <div><b>🤝</b><h4 data-i="w3">Təhlükəsiz alqı-satqı</h4><p data-i="w3p">Baxışda və sənədləşmədə yanınızdayıq.</p></div>
+  <div><b>📞</b><h4 data-i="w4">Hər gün əlaqə</h4><p data-i="w4p">09:00–21:00 zəng və WhatsApp.</p></div>
+ </div>
+</div>
+
+<div class="wrap sec" id="sell"><div class="sell">
+ <div><h2 data-i="sellH">Maşınınızı satmaq istəyirsiniz?</h2>
+ <p data-i="sellP">Məlumatları yazın, şəkilləri WhatsApp-a göndərin – alıcı tapaq. Elan pulsuzdur, yalnız satış olanda razılaşdığımız faizi alırıq.</p>
+ <p style="color:#ff9a5c;font-weight:700">📞 077 304 05 03</p></div>
+ <form onsubmit="sendSell(event)">
+  <input id="sMake" placeholder="Marka (məs. Toyota)" data-ph="sMake" required>
+  <input id="sModel" placeholder="Model (məs. Prius)" data-ph="sModel" required>
+  <input id="sYear" type="number" placeholder="Buraxılış ili" data-ph="sYear">
+  <input id="sKm" type="number" placeholder="Yürüş, km" data-ph="sKm">
+  <input id="sPrice" type="number" placeholder="Qiymət, ₼" data-ph="sPrice">
+  <input id="sName" placeholder="Adınız" data-ph="sName">
+  <button class="btn full" data-i="sellB">WhatsApp-da göndər</button>
+ </form>
+</div></div>
+
+<footer id="contact"><div class="wrap">
+ <div><b style="color:#fff">Avtohome</b><br><span data-i="foot">Bakıda avtomobil alqı-satqısı</span></div>
+ <div>📞 077 304 05 03 · WhatsApp<br>09:00–21:00</div>
+ <div><a href="https://bakuhome.github.io/">Baku Home – <span data-i="re">daşınmaz əmlak</span></a></div>
+</div></footer>
+
+<div id="m"><div class="mb" id="mb"></div></div>
+
+<script>
+// ===== Elanlar: yalnız real, sahibi razı olan maşınlar əlavə olunur =====
+// Nümunə format: {id:1,make:"Toyota",model:"Prius",year:2016,price:21500,km:180000,engine:"1.8",fuel:"hibrid",gear:"avtomat",body:"Sedan",color:"Ağ",city:"Bakı",credit:false,barter:true,vip:true,desc:"...",imgs:["c1_1.jpg"]}
+const CARS=[];
+const MAKES=["Toyota","Mercedes","BMW","Hyundai","Kia","Lexus","Chevrolet","Ford","Nissan","Honda","Volkswagen","Lada (VAZ)","Opel","Mitsubishi","Land Rover","Audi"];
+const WA="994773040503";
+const I={
+ tag:["AVTOMOBİL ALQI-SATQISI","КУПЛЯ-ПРОДАЖА АВТО","CARS BUY & SELL"],
+ n1:["Elanlar","Объявления","Listings"],n2:["Maşınını sat","Продать авто","Sell your car"],n3:["Niyə biz","Почему мы","Why us"],n4:["Əlaqə","Контакты","Contact"],
+ add:["+ Elan yerləşdir","+ Подать объявление","+ Post a car"],
+ h1:["Bakıda maşın al – <span>maşınını sat</span>","Купи авто в Баку – <span>продай своё</span>","Buy a car in Baku – <span>sell yours</span>"],
+ h1p:["Yoxlanılmış avtomobillər, sahibindən elanlar və satışda tam köməklik. Maşınınızı biz sataq – siz rahat olun.","Проверенные автомобили, объявления от хозяев и полная помощь в продаже. Мы продадим вашу машину – вы отдыхайте.","Checked cars, listings from owners and full help with selling. We sell your car – you relax."],
+ allMake:["Bütün markalar","Все марки","All makes"],allModel:["Bütün modellər","Все модели","All models"],
+ fuel:["Yanacaq","Топливо","Fuel"],benzin:["Benzin","Бензин","Petrol"],dizel:["Dizel","Дизель","Diesel"],qaz:["Qaz","Газ","Gas"],hibrid:["Hibrid","Гибрид","Hybrid"],elektro:["Elektro","Электро","Electric"],
+ gear:["Sürətlər qutusu","Коробка","Gearbox"],avtomat:["Avtomat","Автомат","Automatic"],mexaniki:["Mexaniki","Механика","Manual"],
+ credit:["Kredit","Кредит","Credit"],barter:["Barter","Бартер","Trade-in"],reset:["Sıfırla","Сбросить","Reset"],find:["Elanları göstər","Показать","Show cars"],
+ latest:["Son elanlar","Последние объявления","Latest listings"],
+ emptyH:["Elanlar tezliklə burada olacaq","Скоро здесь появятся объявления","Listings coming soon"],
+ emptyP:["Avtohome yenicə açılıb. Maşınınızı satırsınız? Şəkilləri WhatsApp-a göndərin – pulsuz yoxlayıb saytda və səhifələrimizdə yerləşdirək.","Avtohome только открылся. Продаёте машину? Пришлите фото в WhatsApp – бесплатно проверим и разместим на сайте и в соцсетях.","Avtohome has just opened. Selling a car? Send photos on WhatsApp – we'll check it and post it on our site and pages for free."],
+ emptyB:["WhatsApp-a yaz","Написать в WhatsApp","Message on WhatsApp"],
+ whyH:["Niyə Avtohome?","Почему Avtohome?","Why Avtohome?"],
+ w1:["Yoxlanılmış elanlar","Проверенные объявления","Checked listings"],w1p:["Hər maşının sahibi ilə danışırıq, sənədini və vəziyyətini soruşuruq.","С хозяином каждой машины говорим лично, уточняем документы и состояние.","We talk to every owner and ask about documents and condition."],
+ w2:["Sürətli satış","Быстрая продажа","Fast sale"],w2p:["Maşınınızı saytda, Facebook və Instagram-da reklam edirik.","Рекламируем вашу машину на сайте, в Facebook и Instagram.","We advertise your car on the site, Facebook and Instagram."],
+ w3:["Təhlükəsiz alqı-satqı","Безопасная сделка","Safe deal"],w3p:["Baxışda və sənədləşmədə yanınızdayıq.","Помогаем на осмотре и при оформлении.","We're with you at the viewing and paperwork."],
+ w4:["Hər gün əlaqə","На связи каждый день","Open every day"],w4p:["09:00–21:00 zəng və WhatsApp.","09:00–21:00 звонки и WhatsApp.","09:00–21:00 calls and WhatsApp."],
+ sellH:["Maşınınızı satmaq istəyirsiniz?","Хотите продать машину?","Want to sell your car?"],
+ sellP:["Məlumatları yazın, şəkilləri WhatsApp-a göndərin – alıcı tapaq. Elan pulsuzdur, yalnız satış olanda razılaşdığımız faizi alırıq.","Заполните данные, пришлите фото в WhatsApp – найдём покупателя. Размещение бесплатно, процент берём только при продаже.","Fill in the details, send photos on WhatsApp – we'll find a buyer. Listing is free; we only take the agreed percentage when it sells."],
+ sellB:["WhatsApp-da göndər","Отправить в WhatsApp","Send on WhatsApp"],
+ foot:["Bakıda avtomobil alqı-satqısı","Купля-продажа авто в Баку","Car sales in Baku"],re:["daşınmaz əmlak","недвижимость","real estate"],
+ all:["Hamısı","Все","All"],cnt:[" elan"," объявл."," listings"],km:["km","км","km"],
+ yr:["il","год","year"],prc:["Qiymət","Цена","Price"],mk:["Marka","Марка","Make"],md:["Model","Модель","Model"],eng:["Mühərrik","Двигатель","Engine"],
+ kmL:["Yürüş","Пробег","Mileage"],bodyL:["Ban növü","Кузов","Body"],colorL:["Rəng","Цвет","Colour"],cityL:["Şəhər","Город","City"],
+ call:["Zəng et: 077 304 05 03","Позвонить: 077 304 05 03","Call: 077 304 05 03"],yes:["Bəli","Да","Yes"],no:["Xeyr","Нет","No"]
+};
+const PH={pmin:["Qiymət, min ₼","Цена, мин ₼","Price, min ₼"],pmax:["Qiymət, maks ₼","Цена, макс ₼","Price, max ₼"],ymin:["İl, min","Год, от","Year, from"],ymax:["İl, maks","Год, до","Year, to"],
+ sMake:["Marka (məs. Toyota)","Марка (напр. Toyota)","Make (e.g. Toyota)"],sModel:["Model (məs. Prius)","Модель (напр. Prius)","Model (e.g. Prius)"],sYear:["Buraxılış ili","Год выпуска","Year"],sKm:["Yürüş, km","Пробег, км","Mileage, km"],sPrice:["Qiymət, ₼","Цена, ₼","Price, ₼"],sName:["Adınız","Ваше имя","Your name"]};
+let L='az';try{L=localStorage.getItem('ah_lang')||'az'}catch(e){}
+const X=()=>({az:0,ru:1,en:2})[L];
+const t=k=>I[k]?I[k][X()]:k;
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('ah_fav')||'[]')}catch(e){}
+let BR='';
+function setLang(l){L=l;try{localStorage.setItem('ah_lang',l)}catch(e){}document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(v.indexOf('<')>=0)e.innerHTML=v;else e.textContent=v});
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=PH[e.dataset.ph][X()]);
+ document.querySelectorAll('.lng b').forEach(b=>b.classList.toggle('on',b.dataset.l==l));render()}
+document.querySelector('.lng').onclick=e=>{if(e.target.dataset.l)setLang(e.target.dataset.l)};
+const fm=document.getElementById('fMake');
+[...new Set([...MAKES,...CARS.map(c=>c.make)])].sort().forEach(m=>{const o=document.createElement('option');o.value=o.textContent=m;fm.appendChild(o)});
+fm.onchange=()=>{const s=document.getElementById('fModel');s.length=1;[...new Set(CARS.filter(c=>c.make==fm.value).map(c=>c.model))].forEach(m=>{const o=document.createElement('option');o.value=o.textContent=m;s.appendChild(o)})};
+const v=id=>document.getElementById(id).value;
+function resetF(){document.querySelectorAll('.srch select,.srch input').forEach(e=>e.type=='checkbox'?e.checked=false:e.value='');BR='';render()}
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ');
+function render(){
+ const list=CARS.filter(c=>(!v('fMake')||c.make==v('fMake'))&&(!BR||c.make==BR)&&(!v('fModel')||c.model==v('fModel'))&&(!v('fPmin')||c.price>=+v('fPmin'))&&(!v('fPmax')||c.price<=+v('fPmax'))&&(!v('fYmin')||c.year>=+v('fYmin'))&&(!v('fYmax')||c.year<=+v('fYmax'))&&(!v('fFuel')||c.fuel==v('fFuel'))&&(!v('fGear')||c.gear==v('fGear'))&&(!document.getElementById('fCredit').checked||c.credit)&&(!document.getElementById('fBarter').checked||c.barter));
+ document.getElementById('cnt').textContent=list.length+t('cnt');
+ const br=[...new Set(CARS.map(c=>c.make))];
+ document.getElementById('brands').innerHTML=br.length?`<b class="${BR?'':'on'}" onclick="BR='';render()">${t('all')}</b>`+br.map(b=>`<b class="${BR==b?'on':''}" onclick="BR='${b}';render()">${b}</b>`).join(''):'';
+ document.getElementById('empty').style.display=CARS.length?'none':'block';
+ document.getElementById('list').innerHTML=list.map(c=>`<div class="car" onclick="op(${c.id})">${c.vip?'<span class="vip">VIP</span>':''}<button class="fv" onclick="event.stopPropagation();fav(${c.id})">${FAV.includes(c.id)?'❤️':'♡'}</button><div class="ph" style="background-image:url('${c.imgs[0]}')"></div><div class="bd"><div class="pr">${fmt(c.price)} ₼</div><div class="nm">${c.make} ${c.model}</div><div class="sp2">${c.year}, ${c.engine} L, ${fmt(c.km)} ${t('km')}</div><div class="lc">📍 ${c.city}</div></div></div>`).join('');
+}
+function fav(id){FAV=FAV.includes(id)?FAV.filter(x=>x!=id):[...FAV,id];try{localStorage.setItem('ah_fav',JSON.stringify(FAV))}catch(e){}render()}
+let G=[],gi=0;
+function op(id){const c=CARS.find(x=>x.id==id);G=c.imgs;gi=0;
+ const msg=encodeURIComponent(`Salam, Avtohome saytında ${c.make} ${c.model} ${c.year} – ${c.price} AZN maşını ilə maraqlanıram`);
+ const r=(k,val)=>`<div><span>${t(k)}</span><b>${val}</b></div>`;
+ document.getElementById('mb').innerHTML=`<button class="x" onclick="cl()">×</button><div class="gal"><img id="gimg" src="${G[0]}"><button class="ga l" onclick="gs(-1)">‹</button><button class="ga r" onclick="gs(1)">›</button></div><div class="mi"><div class="pr">${fmt(c.price)} ₼</div><h2>${c.make} ${c.model}, ${c.year}</h2><div class="tb">${r('mk',c.make)}${r('md',c.model)}${r('yr',c.year)}${r('eng',c.engine+' L / '+t(c.fuel))}${r('kmL',fmt(c.km)+' '+t('km'))}${r('gear',t(c.gear))}${r('bodyL',c.body||'—')}${r('colorL',c.color||'—')}${r('cityL',c.city)}${r('credit',c.credit?t('yes'):t('no'))}${r('barter',c.barter?t('yes'):t('no'))}</div><p style="line-height:1.5">${c.desc||''}</p><a class="wa" target="_blank" href="https://wa.me/${WA}?text=${msg}">WhatsApp</a><a class="cl" href="tel:+994773040503">${t('call')}</a></div>`;
+ document.getElementById('m').classList.add('on');location.hash='car-'+id}
+function gs(d){gi=(gi+d+G.length)%G.length;document.getElementById('gimg').src=G[gi]}
+function cl(){document.getElementById('m').classList.remove('on');history.replaceState(null,'',location.pathname)}
+document.getElementById('m').onclick=e=>{if(e.target.id=='m')cl()};
+function sendSell(e){e.preventDefault();const m=`Salam! Avtohome – maşınımı satmaq istəyirəm:\n${v('sMake')} ${v('sModel')}, ${v('sYear')}\nYürüş: ${v('sKm')} km\nQiymət: ${v('sPrice')} AZN\nAd: ${v('sName')}\nŞəkilləri göndərirəm.`;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')}
+setLang(L);
+const h=location.hash.match(/car-(\d+)/);if(h&&CARS.find(c=>c.id==+h[1]))op(+h[1]);
+</script>
+</body>
+</html>
